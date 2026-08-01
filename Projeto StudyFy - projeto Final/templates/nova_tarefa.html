@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studyfy - Nova Tarefa</title>
+    <style>
+        *{ margin:0; padding:0; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; }
+        body{ background:#fefbf4; }
+        header{ background-color:#866255; color:#fefbf4; display:flex; justify-content:space-between; align-items:center; padding:20px 8%; }
+        .logo h1{ font-size:2rem; }
+        .logo p{ color:#dbcbbb; font-size:0.9rem; }
+        nav ul{ display:flex; list-style:none; gap:25px; }
+        nav a{ text-decoration:none; color:#fefbf4; font-weight:bold; transition:.3s; }
+        nav a:hover{ color:#deaf5f; }
+        .container{ display:flex; justify-content:center; align-items:center; min-height:70vh; }
+        .caixa{ background:#866255; width:400px; padding:30px; border-radius:15px; box-shadow:0 0 15px rgba(0,0,0,.2); }
+        .caixa h2{ text-align:center; color:#fefbf4; margin-bottom:25px; }
+        label{ display:block; color:#dbcbbb; margin-bottom:8px; font-weight:bold; }
+        input, select{ width:100%; padding:12px; margin-bottom:20px; border:none; border-radius:8px; font-size:15px; }
+        button{ width:100%; padding:12px; background:#deaf5f; color:white; border:none; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer; transition:.3s; }
+        button:hover{ background:#c89a50; }
+        footer{ background:#866255; color:#fefbf4; text-align:center; padding:20px; margin-top:30px; }
+        footer p{ color:#dbcbbb; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>Studyfy</h1>
+            <p>Onde todo o estudante tem espaço para aprender!</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('index') }}">Início</a></li>
+                <li><a href="{{ url_for('menu') }}">Menu</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <div class="caixa">
+            <h2>Cadastrar Tarefa</h2>
+            <form method="POST">
+                <label>Nome da tarefa</label>
+                <input type="text" name="nome" placeholder="Digite o nome da tarefa" required>
+                <label>É urgente?</label>
+                <select name="urgente">
+                    <option value="s">Sim</option>
+                    <option value="n">Não</option>
+                </select>
+                <button type="submit">Cadastrar</button>
+            </form>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2026 Studyfy. Todos os direitos reservados.</p>
+        <p>Desenvolvido para auxiliar estudantes na organização de suas tarefas.</p>
+    </footer>
+</body>
+</html>

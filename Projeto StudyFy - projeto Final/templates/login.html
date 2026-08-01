@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body{ background-color: #fefbf4; font-family: Arial, Helvetica, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; color: #dbcbbb; }
+        .caixa{ background-color: #dbcbbb; padding: 30px; border-radius: 12px; width: 320px; text-align: center; box-shadow: 0px 4px 10px rgba(0,0,0,0.2); }
+        h1{ color: #866255; margin-bottom: 20px; }
+        label{ color: #866255; font-weight: bold; display: block; text-align: left; margin-bottom: 5px; }
+        input{ width: 100%; padding: 8px; margin-bottom: 15px; border: 1px solid #866255; border-radius: 5px; box-sizing: border-box; background-color: #fefbf4; color: #866255; }
+        button{ width: 100%; padding: 10px; margin-top: 8px; background-color: #866255; color: #dbcbbb; border: none; border-radius: 5px; cursor: pointer; font-size: 15px; }
+        button:hover{ opacity: 0.9; }
+        .erro{ color: #b00; background: #ffd1d1; padding: 8px; border-radius: 5px; margin-bottom: 15px; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="caixa">
+        <h1>Login</h1>
+        {% if erro %}
+            <div class="erro">{{ erro }}</div>
+        {% endif %}
+        <form action="/login" method="POST">
+            <label>Usuário:</label>
+            <input type="text" name="usuario" required>
+            <label>Senha:</label>
+            <input type="password" name="senha" required>
+            <button type="submit">Entrar</button>
+        </form>
+        <br>
+        <form action="/criarConta">
+            <button type="submit">Sem conta? Cadastrar</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studyfy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        *{ margin:0; padding:0; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; }
+        header{ background-color:#866255; color:#fefbf4; display:flex; justify-content:space-between; align-items:center; padding:20px 8%; }
+        .logo h1{ font-size:2rem; }
+        .logo p{ color:#dbcbbb; font-size:.9rem; }
+        nav ul{ display:flex; list-style:none; gap:25px; }
+        nav ul li{ position:relative; }
+        nav a{ text-decoration:none; color:#fefbf4; font-weight:bold; padding:12px 18px; display:block; transition:.3s; }
+        nav a:hover{ color:#deaf5f; }
+        .dropdown-menu{ display:none; position:absolute; top:100%; left:0; background:#866255; min-width:270px; border-radius:0 0 10px 10px; overflow:hidden; box-shadow:0 10px 20px rgba(0,0,0,.25); z-index:1000; }
+        .dropdown-menu li{ width:100%; }
+        .dropdown-menu a{ padding:15px 20px; color:#fefbf4; border-bottom:1px solid rgba(255,255,255,.1); }
+        .dropdown-menu li:last-child a{ border-bottom:none; }
+        .dropdown-menu a:hover{ background:#a17465; color:white; padding-left:28px; }
+        .dropdown:hover .dropdown-menu{ display:block; }
+        .hero{ width:100%; min-height:85vh; display:flex; justify-content:space-between; align-items:center; padding:60px 8%; background:#fefbf4; gap:30px; }
+        .hero-texto{ width:60%; }
+        .tag{ display:inline-block; background:#dbcbbb; color:#866255; padding:8px 18px; border-radius:20px; font-weight:bold; margin-bottom:25px; }
+        .hero-texto h1{ font-size:4rem; color:#866255; margin-bottom:20px; }
+        .hero-texto p{ font-size:1.2rem; color:#866255; line-height:1.7; max-width:550px; margin-bottom:35px; }
+        .hero-imagem{ width:40%; display:flex; justify-content:center; }
+        .hero-imagem img{ width:100%; max-width:450px; }
+        .cards{ display:grid; grid-template-columns:1fr 1fr; gap:20px 30px; margin:40px 0; max-width:500px; }
+        .card{ display:flex; align-items:center; gap:15px; }
+        .card i{ width:50px; height:50px; background:#dbcbbb; color:#866255; border-radius:15px; display:flex; justify-content:center; align-items:center; font-size:1.4rem; flex-shrink:0; }
+        .card span{ color:#866255; line-height:1.4; font-size:0.95rem; }
+        .botoes{ display:flex; gap:20px; }
+        .btn-principal{ background:#7eaf94; color:white; padding:15px 35px; border-radius:10px; text-decoration:none; font-weight:bold; transition:.3s; }
+        .btn-principal:hover{ background:#69967e; }
+        .btn-secundario{ border:2px solid #866255; color:#866255; padding:15px 35px; border-radius:10px; text-decoration:none; font-weight:bold; transition:.3s; }
+        .btn-secundario:hover{ background:#866255; color:white; }
+        footer{ background:#866255; color:#fefbf4; text-align:center; padding:20px; }
+        footer p{ color:#dbcbbb; }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo">
+        <h1>Studyfy</h1>
+        <p>Onde todo o estudante tem espaço para aprender!</p>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('index') }}">Início</a></li>
+            <li class="dropdown">
+                <a href="#">Menu ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="{{ url_for('nova_tarefa') }}">1. Cadastrar tarefa</a></li>
+                    <li><a href="{{ url_for('listar') }}">2. Listar tarefas</a></li>
+                    <li><a href="{{ url_for('urgentes') }}">3. Ver tarefas urgentes</a></li>
+                </ul>
+            </li>
+            <li><a href="{{ url_for('criarConta') }}">Cadastrar</a></li>
+            <li><a href="{{ url_for('login') }}">Entrar</a></li>
+        </ul>
+    </nav>
+</header>
+<main>
+    <section class="hero">
+        <div class="hero-texto">
+            <span class="tag">Bem-vindo ao Studyfy!</span>
+            <h1>Organize hoje,<br>conquiste amanhã.</h1>
+            <p>O Studyfy é o aplicativo ideal para organizar suas tarefas, definir prioridades e acompanhar sua rotina de estudos de maneira simples. Cadastre-se gratuitamente e transforme sua rotina.</p>
+            <div class="cards">
+                <div class="card"><i class="fa-solid fa-list-check"></i><span>Organize suas tarefas</span></div>
+                <div class="card"><i class="fa-solid fa-star"></i><span>Priorize atividades</span></div>
+                <div class="card"><i class="fa-solid fa-chart-line"></i><span>Acompanhe seu progresso</span></div>
+                <div class="card"><i class="fa-solid fa-clock"></i><span>Gerencie seu tempo</span></div>
+            </div>
+            <div class="botoes">
+                <a href="{{ url_for('login') }}" class="btn-principal">Entrar →</a>
+            </div>
+        </div>
+        <div class="hero-imagem">
+            <img src="{{ url_for('static', filename='bannerStudyfy.png') }}" alt="Studyfy">
+        </div>
+    </section>
+</main>
+<footer>
+    <p>&copy; 2026 Studyfy. Todos os direitos reservados.</p>
+    <p>Desenvolvido para auxiliar estudantes na organização de suas tarefas.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studyfy - Menu</title>
+    <style>
+        *{ margin:0; padding:0; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; }
+        body{ background:#fefbf4; }
+        header{ background-color:#866255; color:#fefbf4; display:flex; justify-content:space-between; align-items:center; padding:20px 8%; }
+        .logo h1{ font-size:2rem; }
+        .logo p{ color:#dbcbbb; font-size:0.9rem; }
+        nav ul{ display:flex; list-style:none; gap:25px; }
+        nav a{ text-decoration:none; color:#fefbf4; font-weight:bold; transition:.3s; }
+        nav a:hover{ color:#deaf5f; }
+        .container{ display:flex; flex-direction:column; align-items:center; min-height:70vh; padding:40px 0; }
+        .menu-box{ background:#866255; width:400px; padding:30px; border-radius:15px; box-shadow:0 0 15px rgba(0,0,0,.2); text-align:center; }
+        .menu-box h2{ color:#fefbf4; margin-bottom:20px; }
+        .menu-btn{ display:block; width:100%; padding:12px; margin:10px 0; background:#deaf5f; color:white; text-decoration:none; border-radius:8px; font-weight:bold; transition:.3s; }
+        .menu-btn:hover{ background:#c89a50; }
+        footer{ background:#866255; color:#fefbf4; text-align:center; padding:20px; margin-top:30px; }
+        footer p{ color:#dbcbbb; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>Studyfy</h1>
+            <p>Onde todo o estudante tem espaço para aprender!</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('index') }}">Início</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <div class="menu-box">
+            <h2>Menu Principal</h2>
+            <a href="{{ url_for('nova_tarefa') }}" class="menu-btn"> Cadastrar nova tarefa</a>
+            <a href="{{ url_for('listar') }}" class="menu-btn">Listar tarefas</a>
+            <a href="{{ url_for('urgentes') }}" class="menu-btn"> Ver tarefas urgentes</a>
+            <a href="{{ url_for('index') }}" class="menu-btn" style="background:#866255; border: 2px solid #deaf5f;">🚪 Sair</a>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2026 Studyfy. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
